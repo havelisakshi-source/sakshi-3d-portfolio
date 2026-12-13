@@ -551,3 +551,71 @@ section { position: relative; min-height: 100vh; padding: 140px 8vw 100px 12vw; 
 @media (prefers-reduced-motion: reduce) {
   .portrait-frame::before, .portrait-badge { animation: none; }
 }
+
+/* ===================== HERO PHOTO ===================== */
+/* smaller name so the photo has room on the right */
+.hero-name { font-size: clamp(4rem, 12.5vw, 13rem); }
+.hero-meta, .hero-name, .hero-sub, .scroll-hint { position: relative; z-index: 1; }
+
+.hp {
+  position: absolute; right: 7vw; bottom: 0; z-index: 0;
+  height: min(80vh, 820px);
+  aspect-ratio: 0.57;
+  pointer-events: none;
+}
+.hp > div { position: absolute; inset: 0; }
+
+/* glowing ring behind the head and shoulders */
+.hp-ring {
+  position: absolute; left: 50%; top: 40%;
+  width: 135%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.4), transparent 62%);
+}
+.hp-ring::before {
+  content: ''; position: absolute; inset: 8%;
+  border-radius: 50%; padding: 2px;
+  background: conic-gradient(from 0deg, transparent 0 55%, #a78bfa 80%, #f0abfc 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 9s linear infinite;
+}
+.hp-ring::after {
+  content: ''; position: absolute; inset: 20%;
+  border-radius: 50%; border: 1px dashed rgba(167, 139, 250, 0.35);
+  animation: spin 40s linear infinite reverse;
+}
+
+/* the photo: gentle float, soft fade at the bottom, violet glow */
+.hp-float { width: 100%; height: 100%; animation: hpfloat 6s ease-in-out infinite; }
+@keyframes hpfloat { 50% { transform: translateY(-14px); } }
+.hp-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.45)) contrast(1.03);
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
+
+/* floating skill tags */
+.hp-chip {
+  position: absolute; padding: 8px 14px; border-radius: 999px;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+  background: rgba(20, 14, 38, 0.7); border: 1px solid var(--border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.3);
+  animation: hpfloat 5s ease-in-out infinite;
+}
+.hp-chip.c1 { left: -14%; top: 22%; }
+.hp-chip.c2 { right: -12%; top: 12%; animation-delay: -1.5s; }
+.hp-chip.c3 { left: -20%; top: 56%; animation-delay: -3s; }
+.hp-chip.c4 { right: -16%; top: 48%; animation-delay: -4.2s; }
+
+@media (max-width: 900px) {
+  .hp { position: relative; right: auto; bottom: auto; height: 52vh; margin: 40px auto 0; }
+  .hp-chip.c1 { left: -4%; } .hp-chip.c3 { left: -6%; }
+  .hp-chip.c2 { right: -4%; } .hp-chip.c4 { right: -6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-float, .hp-chip, .hp-ring::before, .hp-ring::after { animation: none; }
+}

@@ -1,3 +1,6 @@
+const base = import.meta.env.BASE_URL;
+export const asset = (p) => base + p.replace(/^\//, '');
+
 /* ===================== CONTACT LINKS ===================== */
 export const links = {
   email: 'havelisakshi@gmail.com',
@@ -7,7 +10,8 @@ export const links = {
 
 /* ===================== PHOTO ===================== */
 export const about = {
-  photo: '/sakshi.jpg', // file lives in /public/sakshi.jpg
+  photo: asset('/sakshi.jpg'), // file lives in /public/sakshi.jpg
+  cutout: asset('sakshi-cutout.png'),
   fallback: 'https://avatars.githubusercontent.com/u/231819283?v=4', // shown if photo is missing
 };
 

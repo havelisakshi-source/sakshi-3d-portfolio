@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Scramble from './Scramble';
 import Magnetic from './Magnetic';
+import HeroPhoto from './HeroPhoto';
 import { links } from '../data/content';
 import { prefersReduced } from '../lib/motion';
 
@@ -28,6 +29,8 @@ export default function Hero({ ready }) {
         <Scramble className="label" text="INDIA // OPEN TO AI-ML INTERNSHIPS" play={ready} onScroll={false} delay={0.5} />
         <Scramble className="label muted" text="(01) HELLO" play={ready} onScroll={false} delay={0.7} />
       </div>
+
+      <HeroPhoto play={ready} />
 
       <h1 className="hero-name" aria-label="Sakshi">
         {'SAKSHI'.split('').map((c, i) => (
