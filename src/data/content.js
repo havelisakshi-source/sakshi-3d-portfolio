@@ -10,9 +10,9 @@ export const links = {
 
 /* ===================== PHOTO ===================== */
 export const about = {
-  photo: asset('/sakshi.jpg'), // file lives in /public/sakshi.jpg
+  photo: asset('sakshi.jpg'),
   cutout: asset('sakshi-cutout.png'),
-  fallback: 'https://avatars.githubusercontent.com/u/231819283?v=4', // shown if photo is missing
+  fallback: 'https://avatars.githubusercontent.com/u/231819283?v=4',
 };
 
 /* ===================== CHAPTERS (nav + side index) ===================== */
@@ -27,8 +27,8 @@ export const chapters = [
 
 /* ===================== STAT COUNTERS ===================== */
 export const stats = [
-  { value: 9,  suffix: '+',   label: 'Projects built' },
   { value: 10, suffix: '',    label: 'Public repositories' },
+  { value: 5,  suffix: '',    label: 'Featured builds' },
   { value: 3,  suffix: '',    label: 'AI certifications' },
   { value: 3,  suffix: ' mo', label: 'Industry experience' },
 ];
@@ -65,8 +65,8 @@ export const toolkit = [
     module: '02', title: 'Vision, Retrieval & ML',
     desc: 'Grounding models in real knowledge and seeing the real world.',
     items: [
-      ['RAG Pipelines', 'Chunking, embeddings, retrieval'],
-      ['Qdrant / FAISS', 'Vector search & long-term memory'],
+      ['FAISS / Qdrant', 'Vector search & memory'],
+      ['Sentence-Transformers', 'Local embeddings for RAG'],
       ['YOLOv8 / OpenCV', 'Real-time object detection'],
       ['PyTorch / HuggingFace', 'Deep learning & open models'],
     ],
@@ -76,14 +76,14 @@ export const toolkit = [
     desc: 'Turning prototypes into services people can use.',
     items: [
       ['Python & FastAPI', 'APIs & backend services'],
-      ['Docker / Kubernetes', 'Containers & deployment'],
-      ['React & Three.js', 'Interactive frontends'],
-      ['PX4 · MAVSDK · Gazebo', 'Autonomous drone simulation'],
+      ['Node.js & Express', 'REST APIs with SQLite & JWT'],
+      ['React & Vite', 'Interactive frontends'],
+      ['Docker · PX4 · Gazebo', 'Containers & drone simulation'],
     ],
   },
 ];
 
-export const marquee = ['LANGGRAPH', 'RAG', 'YOLOV8', 'AGENTS', 'FASTAPI', 'QDRANT', 'PX4', 'PYTORCH', 'DOCKER', 'THREE.JS'];
+export const marquee = ['RAG', 'YOLOV8', 'FAISS', 'GROQ', 'FASTAPI', 'PX4', 'REACT', 'PYTORCH', 'DOCKER', 'THREE.JS'];
 
 /* ===================== FEATURED CASE STUDIES ===================== */
 export const featured = [
@@ -105,108 +105,69 @@ export const featured = [
     stack: ['PX4 SITL', 'Gazebo', 'MAVSDK-Python', 'YOLOv8', 'FastAPI', 'Docker', 'Leaflet.js'],
     pattern: 'Async flight loop + background vision thread sharing live GPS state',
     github: 'https://github.com/havelisakshi-source/autonomous-surveillance-drone',
-    video: '/projects/drone.mp4', // put the demo video in /public/projects/drone.mp4
+    video: asset('projects/drone.mp4'),
     image: null,
-  },
-  {
-    category: 'Multi-Agent Systems',
-    status: 'In Development',
-    title: 'Agentic Mesh',
-    subtitle: 'Enterprise Agentic Mesh & Emotional Persona System',
-    repo: 'agentic-mesh',
-    problem: 'Single-prompt chatbots lose context between sessions, cannot split complex work across specialised skills, and ship without a dedicated safety layer.',
-    solution: 'A LangGraph DAG routes each request through specialised agents, with long-term memory in Qdrant, an emotion-aware persona layer and LlamaGuard checking inputs and outputs — containerised with Docker and orchestrated on Kubernetes.',
-    contributions: [
-      'Designed the agent graph and routing logic in LangGraph',
-      'Built persistent memory retrieval on Qdrant',
-      'Added LlamaGuard moderation on every input and output',
-      'Containerised services with Docker and Kubernetes manifests',
-    ],
-    stack: ['LangGraph', 'Qdrant', 'LlamaGuard', 'Docker', 'Kubernetes'],
-    pattern: 'DAG agent orchestration · vector memory · guardrail middleware',
-    github: null, // add the repo link when it's public
-    video: null,
-    image: null,
-  },
-  {
-    category: 'FinTech · Machine Learning',
-    status: 'Phase 1 Complete',
-    title: 'Titan Platform',
-    subtitle: 'AI-powered NIFTY 50 trading screener',
-    repo: 'titan-platform',
-    problem: 'Retail traders juggle charts and indicators by hand and rarely get a clear, risk-aware signal for each stock.',
-    solution: 'A Python screener for NIFTY 50 stocks that combines technical-indicator rules with a trained ML model to produce BUY / SELL / HOLD signals with a confidence score, target, stop-loss and expected profit for a given capital — with a dashboard and backtesting.',
-    contributions: [
-      'Signal engine combining technical rules with an ML model',
-      'Confidence score, target and stop-loss for every signal',
-      'Backtesting to measure strategy performance',
-      'Interactive dashboard for scanning the index',
-      'Roadmap: risk management, live WebSocket data and broker API',
-    ],
-    stack: ['Python', 'Machine Learning', 'Technical Indicators', 'Backtesting', 'Market Data API'],
-    pattern: 'Rules + ML ensemble · backtest-first development',
-    github: 'https://github.com/havelisakshi-source/titan-platform',
-    video: null,
-    image: null, // e.g. '/projects/titan.png'
   },
   {
     category: 'Retrieval-Augmented Generation',
     status: 'Repository',
     title: 'RAG Document QA',
-    subtitle: 'Ask questions, get answers grounded in your documents',
+    subtitle: 'Upload documents, ask questions, get answers grounded in them',
     repo: 'rag-document-qa',
-    problem: 'Finding a specific answer inside long PDFs and documents means slow, manual searching.',
-    solution: 'A RAG system that chunks and embeds uploaded documents into a vector index, retrieves the most relevant passages for each question and has an LLM answer using only that retrieved context.',
+    problem: 'Finding a specific answer inside long documents means slow, manual searching, and general chatbots answer without showing where the answer came from.',
+    solution: 'A RAG app with a React chat interface and a Python backend: documents are parsed and split into chunks, embedded locally with Sentence-Transformers, stored in a FAISS index, and the top matches are sent to an LLM on Groq to write an answer grounded in those passages.',
     contributions: [
-      'Document ingestion, chunking and embedding pipeline',
-      'Semantic retrieval over a vector index',
-      'LLM answers grounded in the retrieved context',
-      'Web interface for uploading documents and asking questions',
+      'Document processing and chunking pipeline',
+      'Local embeddings with Sentence-Transformers and similarity search in FAISS',
+      'Answer generation through Groq using only the retrieved context',
+      'Session handling for multi-turn conversations',
+      'React + Vite chat UI, with the backend containerised in Docker',
     ],
-    stack: ['RAG', 'Embeddings', 'Vector Search', 'LLM', 'JavaScript'],
-    pattern: 'Ingest → embed → retrieve → generate',
+    stack: ['Python', 'FAISS', 'Sentence-Transformers', 'Groq', 'React', 'Vite', 'Docker'],
+    pattern: 'Ingest → embed locally → FAISS retrieve → Groq generate',
     github: 'https://github.com/havelisakshi-source/rag-document-qa',
     video: null,
-    image: null, // e.g. '/projects/rag.png'
+    image: null, // e.g. asset('projects/rag.png')
+  },
+  {
+    category: 'Full-Stack Web',
+    status: 'Built',
+    title: 'Abencivo Biotech',
+    subtitle: 'Pharma company website with admin panel and enquiry routing',
+    repo: 'abencivo-backend',
+    problem: 'A pharmaceutical company needs a credible public website, a product catalogue it can manage itself, and a way to send each customer enquiry to the right department.',
+    solution: 'A React + Vite frontend with GSAP and Framer Motion animation, backed by an Express and SQLite API. Enquiries are routed to the right team member by department, and an admin panel manages products, enquiries and an audit log.',
+    contributions: [
+      'REST API for the product catalogue and the public enquiry form',
+      'Department-based enquiry routing with optional email notification (SMTP)',
+      'Admin login with JWT, plus image and PDF uploads',
+      'Audit log of admin actions',
+      'Security: rate limits, Helmet headers, server-side validation, upload checks and parameterised SQL',
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'SQLite', 'JWT', 'GSAP'],
+    pattern: 'React SPA + REST API · SQLite storage · JWT-protected admin routes',
+    github: 'https://github.com/havelisakshi-source/abencivo-backend',
+    github2: 'https://github.com/havelisakshi-source/abencivo-frontend',
+    video: null,
+    image: null,
   },
 ];
 
 /* ===================== MORE BUILDS (compact cards) ===================== */
 export const moreProjects = [
   {
+    category: 'FinTech · Machine Learning', status: 'Phase 1 Complete',
+    title: 'Titan Platform',
+    desc: 'AI NIFTY 50 trading screener in Python: BUY / SELL / HOLD signals with a confidence score, target and stop-loss, plus a dashboard and backtesting.',
+    stack: ['Python', 'Machine Learning', 'Backtesting', 'Technical Indicators'],
+    github: 'https://github.com/havelisakshi-source/titan-platform',
+  },
+  {
     category: 'Real-time AI · Multimodal', status: 'In Development',
     title: 'Digital Human Pipeline',
-    desc: 'Interactive talking head: streaming LLM, Faster-Whisper speech-to-text, Kokoro TTS and TensorRT-optimised Wav2Lip lip-sync over WebSockets, targeting 60fps output.',
+    desc: 'Interactive talking head: streaming LLM, Faster-Whisper speech-to-text, Kokoro TTS and Wav2Lip lip-sync over WebSockets, targeting low latency and 60fps output.',
     stack: ['Faster-Whisper', 'Kokoro TTS', 'Wav2Lip', 'WebSockets'],
     github: 'https://github.com/havelisakshi-source/digital-human-pipeline',
-  },
-  {
-    category: 'LLM Tooling', status: 'Built',
-    title: 'Conversational Workflow Builder',
-    desc: 'Describe an automation in plain language and get workflow JSON plus a Mermaid diagram — FastAPI and LangGraph on Groq, with a Streamlit UI.',
-    stack: ['FastAPI', 'LangGraph', 'Groq', 'Streamlit'],
-    github: null,
-  },
-  {
-    category: 'RAG', status: 'Built',
-    title: 'Support Docs Copilot',
-    desc: 'Answers questions from uploaded files, scraped documentation sites and GitHub repositories, grounded in the retrieved sources.',
-    stack: ['Python', 'LangChain', 'Vector DB'],
-    github: null,
-  },
-  {
-    category: 'Full-Stack Web', status: 'Built',
-    title: 'Abencivo Biotech',
-    desc: 'Pharma company website: React 19 + Vite frontend, Express + SQLite backend, admin panel and department-based enquiry routing by email, with GSAP animations.',
-    stack: ['React', 'Express', 'SQLite', 'GSAP'],
-    github: 'https://github.com/havelisakshi-source/abencivo-frontend',
-  },
-  {
-    category: 'Agentic AI', status: 'Completed',
-    title: 'Multimodal AI Assistant',
-    desc: 'Agentic assistant with tool use, dual OpenAI and HuggingFace backends and a Gradio interface — around 1,400 lines of Python.',
-    stack: ['Python', 'OpenAI', 'HuggingFace', 'Gradio'],
-    github: null,
   },
 ];
 
@@ -228,8 +189,8 @@ export const journey = [
   {
     period: '2026', tag: 'EPOCH 03', title: 'Industry & ambitious builds',
     role: 'Inphora Pvt. Limited',
-    text: 'Working in industry while shipping larger systems: an autonomous surveillance drone, a multi-agent mesh and an AI trading screener.',
-    chips: ['LangGraph', 'PX4', 'FastAPI', 'Docker'],
+    text: 'Working in industry while shipping larger systems: an autonomous surveillance drone, a RAG document Q&A app, a full-stack pharma website and an AI trading screener.',
+    chips: ['PX4', 'FAISS', 'FastAPI', 'React'],
   },
   {
     period: '2027 →', tag: 'NEXT', title: 'Graduating & open to work',

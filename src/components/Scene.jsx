@@ -31,9 +31,6 @@ export default function Scene() {
         <color attach="background" args={['#07050f']} />
         <Stars radius={60} depth={50} count={isMobile ? 1500 : 4000} factor={3} fade speed={0.6} />
 
-        <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.6}>
-          <AICore />
-        </Float>
         <Particles count={isMobile ? 900 : 2000} />
         <CameraRig />
 

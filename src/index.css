@@ -619,3 +619,47 @@ section { position: relative; min-height: 100vh; padding: 140px 8vw 100px 12vw; 
 @media (prefers-reduced-motion: reduce) {
   .hp-float, .hp-chip, .hp-ring::before, .hp-ring::after { animation: none; }
 }
+
+/* ===================== HERO v2: DEPTH LAYERING ===================== */
+.hero { padding-top: 150px; }
+
+/* huge name sits BEHIND the photo */
+.hero-name {
+  font-size: clamp(4.5rem, 18vw, 17rem);
+  margin: 4vh 0 3vh;
+  z-index: 1;
+}
+
+/* photo stands IN FRONT of the name */
+.hp {
+  z-index: 2;
+  right: 10vw;
+  height: min(86vh, 900px);
+}
+/* lighter glow so it doesn't wash over the name */
+.hp-ring { background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 62%); }
+
+/* text stays on top of everything */
+.hero-meta, .hero-sub, .scroll-hint { z-index: 3; }
+
+/* slow light sweep through the letters */
+.hn-l {
+  background-size: 100% 230%;
+  animation: nameShine 7s ease-in-out infinite alternate;
+}
+@keyframes nameShine { to { background-position: 0 100%; } }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 120px; }
+  .hp { right: auto; height: 50vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hn-l { animation: none; }
+}
+
+/* ===================== DISINTEGRATING PHOTO ===================== */
+.dp { position: relative; width: 100%; height: 100%; }
+.dp-canvas { position: absolute; display: block; pointer-events: none; }
+
+/* the dust can fly sideways, but must never create a horizontal scrollbar */
+.hero { overflow-x: clip; }
