@@ -1,53 +1,100 @@
 import { motion } from 'framer-motion';
 import { toolbox } from '../data/content';
 
-/* One tile: logo if we have one, otherwise a clean wordmark.
-   If the logo URL ever fails to load, it falls back to the wordmark too. */
-function Tile({ t, i }) {
-  const showText = (el) => {
-    el.style.display = 'none';
-    el.nextSibling && (el.nextSibling.style.display = 'block');
-  };
+/* three rows, split from the flat toolbox list */
+const rows = [
+  { items: toolbox.slice(0, 10),  dir: 'left',  speed: 42, label: 'Languages · Frontend · Backend' },
+  { items: toolbox.slice(10, 21), dir: 'right', speed: 50, label: 'AI · ML · Agents' },
+  { items: toolbox.slice(21),     dir: 'left',  speed: 36, label: 'Tooling · Deploy' },
+];
+
+const initials = (n) =>
+  n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+
+function Card({ t }) {
   return (
-    <motion.div
-      className={`tb-tile ${t.wide ? 'is-wide' : ''}`}
-      initial={{ opacity: 0, y: 28, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.55, delay: (i % 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -8, scale: 1.04 }}
-      title={t.name}
-    >
-      {t.logo ? (
-        <>
-          <img src={t.logo} alt={t.name} loading="lazy" onError={(e) => showText(e.currentTarget)} />
-          <span className="tb-word" style={{ display: 'none' }}>{t.name}</span>
-        </>
-      ) : (
-        <span className="tb-word">{t.name}</span>
-      )}
-      <span className="tb-cap">{t.name}</span>
-    </motion.div>
+    <div className="tb-card" title={t.name}>
+      <span className="tb-chip">
+        {t.logo ? (
+          <img
+            src={t.logo}
+            alt={t.name}
+            width="34"
+            height="34"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.replaceWith(Object.assign(document.createElement('b'), { textContent: initials(t.name) }));
+            }}
+          />
+        ) : (
+          <b>{initials(t.name)}</b>
+        )}
+      </span>
+      <span className="tb-name">{t.name}</span>
+    </div>
+  );
+}
+
+function Row({ items, dir, speed, label }) {
+  // make each half long enough to cover wide screens, then duplicate for a seamless loop
+  const half = [...items, ...items];
+  return (
+    <div className="tb-row">
+      <div className="tb-rowlabel">{label}</div>
+      <div className="tb-mask">
+        <div
+          className={`tb-track ${dir === 'right' ? 'is-right' : ''}`}
+          style={{ animationDuration: `${speed}s` }}
+        >
+          {[...half, ...half].map((t, i) => <Card key={t.name + i} t={t} />)}
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function Toolkit() {
   return (
     <section id="skills" className="tb">
-      <motion.h2
-        className="tb-title"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        My toolbox
-      </motion.h2>
-      <p className="tb-sub">The tools I use to build, ship and iterate.</p>
-
-      <div className="tb-grid">
-        {toolbox.map((t, i) => <Tile key={t.name} t={t} i={i} />)}
+      <div className="tb-head">
+        <motion.span
+          className="tb-eyebrow"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          03 // STACK
+        </motion.span>
+        <motion.h2
+          className="tb-title"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          My toolbox
+        </motion.h2>
+        <motion.p
+          className="tb-sub"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+        >
+          The tools I use to build, ship and iterate.
+        </motion.p>
       </div>
+
+      <motion.div
+        className="tb-rows"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {rows.map((r) => <Row key={r.label} {...r} />)}
+      </motion.div>
     </section>
   );
 }
